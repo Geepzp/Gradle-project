@@ -44,12 +44,11 @@ shadowJar {
 // run this using: gradle jar
 jar {
     manifest {
-        attributes 'Implementation-Title': 'JavaParser Gradle Jar Example',
-                'Implementation-Version': version,
-                'Main-Class': 'com.yourorganization.maven_sample.LogicPositivizer'
+        attributes 'Main-Class': 'com.yourorganization.maven_sample.LogicPositivizer'
     }
-
     from {
-        configurations.compile.collect { it.isDirectory() ? it : zipTree(it) }
+        configurations.runtimeClasspath.collect { it.isDirectory() ? it : zipTree(it) }
     }
-}
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+  }
+
